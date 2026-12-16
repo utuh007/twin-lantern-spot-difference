@@ -34,7 +34,7 @@ function makeProp(rng, world, x, y, tier) {
   if (color2 === color) color2 = '#fff6e3';
   return {
     type, x, y,
-    s: (tier >= 2 ? 34 : 40) + rng() * 16,
+    s: (tier >= 2 ? 40 : 47) + rng() * 18,
     color, color2,
     variant: rng(), flip: false, lit: rng() > 0.35,
     pattern: rng() > 0.72, count: 1,
@@ -47,11 +47,11 @@ function makeProp(rng, world, x, y, tier) {
 // sit on two wooden shelves, and cats/flowers/boats stand on the counter
 // or ground. Each row picks types from the world's own pool.
 const ROWS = [
-  { kind: 'hang', y: 104, count: 6, types: ['lantern', 'balloon', 'flag', 'star', 'bell', 'bird'] },
-  { kind: 'hang', y: 180, count: 6, types: ['lantern', 'balloon', 'flag', 'star', 'bell', 'bird'] },
-  { kind: 'shelf', baseline: 296, count: 6, types: ['jar', 'cup', 'book', 'clock', 'sign', 'key', 'hat', 'cat'] },
-  { kind: 'shelf', baseline: 384, count: 5, types: ['jar', 'cup', 'book', 'clock', 'sign', 'key', 'hat', 'cat'] },
-  { kind: 'ground', baseline: 490, count: 6, types: ['cat', 'flower', 'umbrella', 'shell', 'fish', 'boat', 'sign', 'hat'] },
+  { kind: 'hang', y: 104, count: 7, types: ['lantern', 'balloon', 'flag', 'star', 'bell', 'bird'] },
+  { kind: 'hang', y: 180, count: 7, types: ['lantern', 'balloon', 'flag', 'star', 'bell', 'bird'] },
+  { kind: 'shelf', baseline: 296, count: 7, types: ['jar', 'cup', 'book', 'clock', 'sign', 'key', 'hat', 'cat'] },
+  { kind: 'shelf', baseline: 384, count: 6, types: ['jar', 'cup', 'book', 'clock', 'sign', 'key', 'hat', 'cat'] },
+  { kind: 'ground', baseline: 490, count: 7, types: ['cat', 'flower', 'umbrella', 'shell', 'fish', 'boat', 'sign', 'hat'] },
 ];
 
 export function buildScene(world, seed, tier) {
@@ -62,7 +62,7 @@ export function buildScene(world, seed, tier) {
     const types = pool.length >= 3 ? pool : row.types;
     const xs = [];
     for (let i = 0; i < row.count; i++) {
-      xs.push(56 + i * ((PANEL.w - 112) / (row.count - 1)) + (rowIndex % 2 ? 14 : -8));
+      xs.push(48 + i * ((PANEL.w - 96) / (row.count - 1)) + (rowIndex % 2 ? 12 : -6));
     }
     for (const slotX of shuffled(rng, xs)) {
       const type = types[Math.floor(rng() * types.length)];
