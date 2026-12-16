@@ -4,17 +4,17 @@
 
 export const SHOT_PLANS = {
   cover: {
-    scene: 2, mode: 'story', found: 4, combo: 4, score: 1150,
-    secondsLeft: 141, hintsLeft: 3,
-    message: '🏮 Lantern Market · Act III — 4 found, 6 still hiding. Chain finds for combo!',
+    scene: 2, mode: 'story', found: 5, combo: 5, score: 1890,
+    secondsLeft: 74, hintsLeft: 3,
+    message: '🏮 Lantern Market · Act III — 5 found, 5 still hiding among 34 props!',
   },
   harbor: {
-    scene: 4, mode: 'story', found: 4, combo: 3, score: 980,
-    secondsLeft: 118, hintsLeft: 2, hint: true, lens: true,
+    scene: 4, mode: 'story', found: 5, combo: 4, score: 1640,
+    secondsLeft: 96, hintsLeft: 2, hint: true, lens: true,
     message: '💡 Hint glows over one quadrant · 🔍 Lantern Lens zooms ×1.9',
   },
   blitz: {
-    scene: 16, mode: 'blitz', found: 7, combo: 7, score: 2640,
+    scene: 16, mode: 'blitz', found: 8, combo: 8, score: 3120,
     secondsLeft: 14, hintsLeft: 1,
     message: '⚡ BLITZ — lanterns nearly out! +15s for every scene cleared',
   },
