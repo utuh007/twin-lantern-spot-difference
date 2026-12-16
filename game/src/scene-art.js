@@ -82,6 +82,108 @@ export function drawBackdrop(ctx, world, seed, w, h) {
     ctx.fillRect(gx, gy, 14 + rng() * 30, 3);
   }
 
+  // one big landmark silhouette per world, so no two worlds look alike
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.fillStyle = world.silhouette;
+  ctx.strokeStyle = world.silhouette;
+  if (world.id === 'market') { // pagoda tower
+    for (let i = 0; i < 4; i++) {
+      const tw = 96 - i * 16, ty = 300 - i * 62;
+      ctx.fillRect(38 + i * 8, ty, tw, 58);
+      ctx.beginPath();
+      ctx.moveTo(28 + i * 8, ty); ctx.lineTo(86, ty - 30); ctx.lineTo(144 - i * 8, ty);
+      ctx.closePath(); ctx.fill();
+    }
+  } else if (world.id === 'harbor') { // lighthouse with beam
+    ctx.beginPath();
+    ctx.moveTo(w - 92, 330); ctx.lineTo(w - 76, 120); ctx.lineTo(w - 52, 120); ctx.lineTo(w - 38, 330);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.28; ctx.fillStyle = '#ffe9a3';
+    ctx.beginPath();
+    ctx.moveTo(w - 64, 112); ctx.lineTo(w - 300, 60); ctx.lineTo(w - 300, 150);
+    ctx.closePath(); ctx.fill();
+  } else if (world.id === 'garden') { // great trees
+    for (const tx of [52, w - 52]) {
+      ctx.fillRect(tx - 9, 240, 18, 130);
+      for (const [dx, dy, r] of [[0, -70, 62], [-44, -30, 44], [44, -30, 44], [0, -120, 46]]) {
+        ctx.beginPath(); ctx.arc(tx + dx, 240 + dy, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  } else if (world.id === 'beach') { // low sun and palms
+    ctx.globalAlpha = 0.75; ctx.fillStyle = '#ffb703';
+    ctx.beginPath(); ctx.arc(w / 2, 300, 74, Math.PI, 0); ctx.fill();
+    ctx.globalAlpha = 0.5; ctx.fillStyle = world.silhouette;
+    for (const tx of [46, w - 46]) {
+      ctx.lineWidth = 13; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(tx, 370);
+      ctx.quadraticCurveTo(tx + (tx < w / 2 ? 26 : -26), 260, tx + (tx < w / 2 ? 52 : -52), 190);
+      ctx.stroke();
+      ctx.lineWidth = 8;
+      for (const a of [-2.6, -2.0, -1.4, -0.8]) {
+        const hx = tx + (tx < w / 2 ? 52 : -52);
+        ctx.beginPath(); ctx.moveTo(hx, 190);
+        ctx.quadraticCurveTo(hx + Math.cos(a) * 56, 190 + Math.sin(a) * 56 - 22,
+          hx + Math.cos(a) * 92, 190 + Math.sin(a) * 92 + 26);
+        ctx.stroke();
+      }
+    }
+  } else if (world.id === 'station') { // train silhouette
+    ctx.fillRect(30, 268, w - 60, 74);
+    ctx.fillRect(30, 240, 150, 30);
+    for (let i = 0; i < 7; i++) {
+      ctx.globalAlpha = 0.85; ctx.fillStyle = '#ffe9a3';
+      ctx.fillRect(56 + i * 76, 288, 46, 34);
+      ctx.globalAlpha = 0.5; ctx.fillStyle = world.silhouette;
+    }
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath(); ctx.arc(84 + i * 92, 352, 19, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (world.id === 'library') { // giant book spines
+    const cols = ['#7f4f24', '#936639', '#656d4a', '#414833', '#582f0e', '#7f4f24'];
+    for (let i = 0; i < 6; i++) {
+      ctx.globalAlpha = 0.42; ctx.fillStyle = cols[i];
+      ctx.fillRect(26 + i * 100, 96 + (i % 2) * 26, 84, 280);
+      ctx.globalAlpha = 0.6; ctx.fillStyle = '#ffe9a3';
+      ctx.fillRect(26 + i * 100, 130 + (i % 2) * 26, 84, 7);
+      ctx.fillRect(26 + i * 100, 330, 84, 7);
+    }
+  } else if (world.id === 'kitchen') { // chimney with smoke curls
+    ctx.fillRect(w - 118, 130, 52, 210);
+    ctx.fillRect(w - 128, 116, 72, 20);
+    ctx.lineWidth = 9; ctx.lineCap = 'round';
+    for (const dx of [-16, 14]) {
+      ctx.beginPath(); ctx.moveTo(w - 92 + dx, 108);
+      ctx.bezierCurveTo(w - 120 + dx, 76, w - 64 + dx, 58, w - 92 + dx, 26);
+      ctx.stroke();
+    }
+  } else if (world.id === 'rooftops') { // water tower and antennas
+    ctx.fillRect(56, 150, 92, 96);
+    ctx.beginPath();
+    ctx.moveTo(46, 150); ctx.lineTo(102, 104); ctx.lineTo(158, 150);
+    ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 8;
+    for (const lx of [66, 138]) {
+      ctx.beginPath(); ctx.moveTo(lx, 246); ctx.lineTo(lx - 8, 360); ctx.stroke();
+    }
+    ctx.lineWidth = 5;
+    for (const ax of [w - 90, w - 170]) {
+      ctx.beginPath(); ctx.moveTo(ax, 360); ctx.lineTo(ax, 150); ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(ax - 30 + i * 5, 176 + i * 34); ctx.lineTo(ax + 30 - i * 5, 176 + i * 34);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+
+  // warm glow at the heart of the stall
+  const glow = ctx.createRadialGradient(w / 2, h * 0.52, 30, w / 2, h * 0.52, w * 0.62);
+  glow.addColorStop(0, 'rgba(255,214,140,.20)');
+  glow.addColorStop(1, 'rgba(255,214,140,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+
   // two swags of string lights across the top
   for (const [y0, sag] of [[26, 44], [74, 36]]) {
     ctx.strokeStyle = 'rgba(20,12,40,.65)'; ctx.lineWidth = 2;
